@@ -1,0 +1,41 @@
+{% extends 'store/base_login.html' %}
+{% load static %}
+
+
+
+{% block title %}Login - GreenBazaar{% endblock %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
+
+{% block content %}
+
+    <div class="login-container">
+        <div class="login-box">
+            <h2>Create Account</h2>
+            <p>Join GreenBazaar today!</p>
+            <form id="signup-form" method="POST" action="{% url 'store:signup' %}">
+                {% csrf_token %}
+                {% for field in form %}
+                    <div class="input-group">
+                        {{ field }}
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    </div>
+                    {% if field.help_text %}
+                        <small class="text-muted">{{ field.help_text }}</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <p class="text-danger">{{ error }}</p>
+                    {% endfor %}
+                {% endfor %}
+                <button type="submit" class="btn">Sign Up</button>
+                <div class="extra-links">
+                    <a href="{% url 'store:login' %}">Already have an account? Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+{% endblock %}

@@ -1,0 +1,131 @@
+/* Background Animation */
+body {
+    background: linear-gradient(-45deg, #4CAF50, #2E7D32, #66BB6A, #A5D6A7);
+    background-size: 400% 400%;
+    animation: gradientBG 6s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+}
+
+/* Gradient Animation */
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Glassmorphism Effect */
+.login-container {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    width: 350px;
+    animation: fadeIn 1s ease-in-out;
+}
+
+/* Fade-in Effect */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Login Box */
+.login-box h2 {
+    color: white;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.login-box p {
+    color: white;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Input Fields */
+.input-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* This is the key part that needs to work with your form.
+   It targets the label after a focused or filled input. */
+.input-group label {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.6);
+    transition: 0.3s;
+    font-size: 16px;
+    pointer-events: none; /* Allows clicks to pass through to the input */
+}
+
+/* Input Animation */
+.input-group input:focus,
+.input-group input:valid {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label { /* Use :not(:placeholder-shown) for Django forms */
+    top: 5px;
+    font-size: 12px;
+    color: white;
+}
+
+/* Button */
+.btn {
+    width: 100%;
+    padding: 10px;
+    background: white;
+    border: none;
+    color: #2E7D32;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #A5D6A7;
+}
+
+/* Extra Links */
+.extra-links {
+    margin-top: 10px;
+}
+
+.extra-links a {
+    color: white;
+    font-size: 14px;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+.extra-links a:hover {
+    text-decoration: underline;
+}
+
+
+
+

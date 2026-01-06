@@ -1,0 +1,45 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Home - GreenBazaar{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <div class="container mt-5">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h1>Welcome to GreenBazaar</h1>
+                <p>Your one-stop shop for the finest plants, gardening supplies, and more. Whether you're a seasoned gardener or just starting out, GreenBazaar has everything you need to create your own green paradise.</p>
+                <a href="{% url 'store:shop' %}" class="btn btn-primary">Shop Now</a>
+            </div>
+            <div class="col-md-6">
+                <img src="{% static 'images/Garden.png' %}" class="img-fluid" alt="Beautiful plants">
+            </div>
+        </div>
+    </div>
+
+    <!-- About Us Section -->
+    <div class="container mt-5">
+        <h2>About Us</h2>
+        <p>At GreenBazaar, we believe in the power of plants to transform spaces and lives. Our mission is to provide a diverse selection of high-quality plants and gardening supplies to help you create a beautiful and healthy environment. From indoor plants to outdoor gardens, we have something for everyone.</p>
+    </div>
+
+    <!-- Featured Products Section -->
+    <div class="container mt-5">
+        <h2>Featured Products</h2>
+        <div class="row">
+            {% for product in featured_products %}
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="{% static 'images/' %}{{ product.image }}" class="card-img-top" alt="{{ product.name }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text">{{ product.price }}</p>
+                        <a href="{% url 'store:shop' %}" class="btn btn-primary">View Product</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

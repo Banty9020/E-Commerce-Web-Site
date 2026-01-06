@@ -1,0 +1,24 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Payment Success - GreenBazaar{% endblock %}
+
+{% block content %}
+    <div class="container mt-5 text-center">
+        {% if request.GET.method == 'upi' %}
+            <h1 class="text-success">Order Placed Successfully!</h1>
+            <p class="lead">Your order is confirmed. Please complete your payment via UPI to the following address:</p>
+            <h2 class="my-4">greenbazaar@upi</h2>
+            <p>Once the payment is received, we will process your order.</p>
+        {% elif request.GET.method == 'cash-on-delivery' %}
+            <h1 class="text-success">Order Placed Successfully!</h1>
+            <p class="lead">Thank you for your purchase. Your order is confirmed and will be shipped soon.</p>
+            <p>You will pay for your order at the time of delivery.</p>
+        {% else %}
+            <h1 class="text-success">Payment Successful!</h1>
+            <p class="lead">Thank you for your purchase. Your order has been placed successfully.</p>
+            <p>You will receive an email confirmation shortly.</p>
+        {% endif %}
+        <a href="{% url 'store:index' %}" class="btn btn-primary mt-3">Continue Shopping</a>
+    </div>
+{% endblock %}

@@ -1,0 +1,167 @@
+/* styles.css */
+
+body {
+    padding-top: 56px;
+    margin-bottom: 60px;
+    background-color: rgb(105, 231, 153);
+}
+
+
+footer {
+    height: 60px;
+}
+
+/* Navbar styles */
+.navbar {
+    box-shadow: 0 2px 4px rgba(163, 246, 189, 0.1);
+}
+
+.nav-link {
+    color: #333;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: #28a745; /* A shade of green */
+}
+
+/* Button styles */
+.btn {
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-primary {
+    background-color: #28a745; /* Primary green color */
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #218838; /* Darker green on hover */
+}
+
+/* Product card styles */
+.card {
+    border: none;
+    border-radius: 8px;
+    transition: box-shadow 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive styles */
+@media (max-width: 576px) {
+    .navbar {
+        padding: 0.5rem 1rem;
+    }
+
+    .card {
+        margin: 1rem 0;
+    }
+}
+
+
+
+/* In styles.css */
+
+.btn-outline-success {
+    /* Change the border and text color for the button */
+    color: #fff;
+    border-color: #218838; /* A shade of blue */
+    background-color: #28a745; /* Solid blue color */
+}
+
+.btn-outline-success:hover {
+    /* Change the hover state */
+    color: #fff;
+    background-color: #218838; /* A slightly darker blue on hover */
+    border-color: #218838;
+}
+
+
+
+
+/* Cart Page Styles */
+.list-group-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease-in-out;
+}
+
+.list-group-item:hover {
+    transform: translateY(-2px);
+}
+
+.list-group-item button.btn-secondary {
+    border-radius: 5px;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+}
+
+.list-group-item button.btn-danger {
+    border-radius: 5px;
+}
+
+/* Adjust button group spacing */
+.list-group-item button.ms-2:not(:first-child) {
+    margin-left: 5px !important;
+}
+
+#cart-items .list-group-item {
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+/* Total line style */
+h3 {
+    text-align: right;
+    margin-top: 20px;
+    font-weight: 600;
+}
+
+
+
+
+
+
+/* styles.css - Add this to the end of the file */
+
+/* Map Styling for Contact Page */
+.footer-map {
+    height: 200px;
+    width: 60%;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 8px; /* Rounded corners */
+    margin: 30px auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    #map {
+        height: 300px; /* Adjust height for smaller screens */
+    }
+}
+
+
+
+/* styles.css */
+.chatbot-container {
+    margin-top: 20px auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}

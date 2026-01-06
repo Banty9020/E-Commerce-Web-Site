@@ -1,0 +1,33 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Cart - GreenBazaar{% endblock %}
+
+{% block content %}
+    <!-- Cart Section -->
+    <div class="container mt-5">
+        <h1>Your Cart</h1>
+        <ul class="list-group mb-3" id="cart-items">
+            {% if cart_items %}
+                {% for item in cart_items %}
+                <li class="list-group-item" data-product-id="{{ item.product.id }}">
+                    <span>{{ item.product.name }} - {{ item.product.price|floatformat:2 }} x {{ item.quantity }}</span>
+                    <div>
+                        <button class="btn btn-sm btn-secondary" data-action="decrease">-</button>
+                        <button class="btn btn-sm btn-secondary" data-action="increase">+</button>
+                        <button class="btn btn-sm btn-danger" data-action="remove">Remove</button>
+                    </div>
+                </li>
+                {% endfor %}
+            {% else %}
+                <li class="list-group-item">No items in cart.</li>
+            {% endif %}
+        </ul>
+        <h3>Total: <span id="cart-total">{{ total_price|floatformat:2 }}</span></h3>
+        <a href="{% url 'store:checkout' %}" class="btn btn-success" id="checkout-button">Buy</a>
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    {# The script.js will be modified to use AJAX for cart updates #}
+{% endblock %}

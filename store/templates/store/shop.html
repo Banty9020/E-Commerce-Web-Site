@@ -1,0 +1,33 @@
+{% extends 'store/base.html' %}
+{% load static %}
+
+{% block title %}Shop - GreenBazaar{% endblock %}
+
+{% block content %}
+    <div class="container mt-5">
+        <h1 class="mb-4">Shop</h1>
+        <div class="row" id="products-list">
+            {% for product in products %}
+            <div class="col-md-4 mb-4">
+                <div class="card">
+                    <img src="{% static 'images/' %}{{ product.image }}" class="card-img-top" alt="{{ product.name }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text">{{ product.price }}</p>
+                        <button class="btn btn-primary add-to-cart"
+                            data-id="{{ product.id }}"
+                            data-name="{{ product.name }}"
+                            data-price="{{ product.price }}">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            {% if not products %}
+                <p>No products found.</p>
+            {% endif %}
+        </div>
+    </div>
+
+
+
+{% endblock %}
